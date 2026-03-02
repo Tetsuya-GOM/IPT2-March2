@@ -10,7 +10,7 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use App\Models\Transaction;
 
-class TransactionMail extends Mailable
+class TransactionMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 

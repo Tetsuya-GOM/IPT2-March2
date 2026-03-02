@@ -67,9 +67,9 @@
                 <h3>Transaction Details</h3>
                 <p><strong>Transaction Number:</strong> {{ $transaction->transaction_number }}</p>
                 <p><strong>Type:</strong> {{ ucfirst($transaction->type) }}</p>
-                <p><strong>Amount:</strong> ${{ number_format($transaction->amount, 2) }}</p>
+                <p><strong>Amount:</strong> ₱{{ number_format($transaction->amount, 2) }}</p>
                 <p><strong>Date:</strong> {{ $transaction->transaction_date->format('M d, Y') }}</p>
-                <p><strong>Balance After Transaction:</strong> ${{ number_format($transaction->balance_after, 2) }}</p>
+                <p><strong>Balance After Transaction:</strong> ₱{{ number_format($transaction->balance_after, 2) }}</p>
                 @if ($transaction->payment_method)
                     <p><strong>Payment Method:</strong> {{ $transaction->payment_method }}</p>
                 @endif

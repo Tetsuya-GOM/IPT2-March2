@@ -10,7 +10,7 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use App\Models\Account;
 
-class StatementOfAccountMail extends Mailable
+class StatementOfAccountMail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 

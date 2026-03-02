@@ -5,6 +5,7 @@ use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\AccountController;
 use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\ManagementController;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -52,6 +53,16 @@ Route::middleware('auth')->group(function () {
     // SOA routes
     Route::get('/soa', [ManagementController::class, 'soaGeneration'])->name('soa.index');
     Route::get('/soa/generate-all', [ManagementController::class, 'generateAllSOAs'])->name('soa.generateAll');
+    Route::get('/soa/{account}/generate', [ManagementController::class, 'generateSOA'])->name('soa.generate');
+
+    // Reports routes
+    Route::get('/reports', [ManagementController::class, 'reportsIndex'])->name('reports.index');
+    Route::get('/reports/generate', [ManagementController::class, 'generateReport'])->name('reports.generate');
+    Route::get('/reports/download-pdf', [ManagementController::class, 'downloadReportPdf'])->name('reports.downloadPdf');
+
+    // Product routes
+    Route::resource('products', ProductController::class);
+    Route::post('/products/mail-info', [ProductController::class, 'mailInfo'])->name('products.mailInfo');
 });
 
 require __DIR__.'/auth.php';

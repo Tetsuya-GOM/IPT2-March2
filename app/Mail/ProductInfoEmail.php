@@ -10,7 +10,7 @@ use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 
-class ProductInfoEmail extends Mailable
+class ProductInfoEmail extends Mailable implements ShouldQueue
 {
     use Queueable, SerializesModels;
 
@@ -40,7 +40,7 @@ class ProductInfoEmail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'products.product-mail',
+            view: 'emails.product-mail',
             with: [
                 'product' => $this->product,
             ],
